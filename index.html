@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scenttory — Sistem Kasir Parfum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0f0f;
+      --bg2:      #161616;
+      --bg3:      #1e1e1e;
+      --border:   rgba(255,255,255,0.08);
+      --gold:     #c9a84c;
+      --gold-dim: rgba(201,168,76,0.15);
+      --gold-glow:rgba(201,168,76,0.06);
+      --text:     #e8e6df;
+      --muted:    #888078;
+      --danger:   #e05c5c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+      background: rgba(15,15,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500;
+      padding: 7px 18px; border-radius: 6px;
+      background: var(--gold); color: #1a1400;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 1.5rem 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.1; font-weight: 400;
+      color: var(--text);
+      max-width: 700px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 20px; max-width: 480px;
+      color: var(--muted); font-size: 15px; line-height: 1.7;
+    }
+    .hero-actions {
+      margin-top: 36px;
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .btn-primary {
+      padding: 12px 28px; border-radius: 8px;
+      background: var(--gold); color: #1a1400;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-ghost {
+      padding: 12px 28px; border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text); font-size: 14px;
+      text-decoration: none; transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex; justify-content: center; gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      max-width: 600px; margin: 48px auto 0;
+    }
+    .stat {
+      flex: 1; padding: 18px 24px; text-align: center;
+      border-right: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; color: var(--gold);
+    }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* SECTION */
+    section { padding: 80px 1.5rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); max-width: 500px; }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin-top: 48px;
+    }
+    .feature-card {
+      background: var(--bg2); padding: 28px 24px;
+      transition: background .2s;
+    }
+    .feature-card:hover { background: var(--bg3); }
+    .feature-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 14px; font-weight: 500; margin-bottom: 6px;
+    }
+    .feature-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ROLES */
+    .roles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 48px;
+    }
+    .role-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; background: var(--bg2);
+    }
+    .role-badge {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+      background: var(--gold-dim); color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .role-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+    .role-card ul { list-style: none; padding: 0; }
+    .role-card ul li {
+      font-size: 13px; color: var(--muted); padding: 4px 0;
+      padding-left: 16px; position: relative;
+    }
+    .role-card ul li::before {
+      content: '–'; position: absolute; left: 0; color: var(--gold);
+    }
+
+    /* FRAUD SECTION */
+    .fraud-section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-top: 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      align-items: center;
+    }
+    .fraud-label {
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--danger); margin-bottom: 10px;
+    }
+    .fraud-section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; font-weight: 400; line-height: 1.3; margin-bottom: 12px;
+    }
+    .fraud-section p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .fraud-diagram {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .fraud-step {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 16px;
+      font-size: 13px; display: flex; align-items: center; gap: 10px;
+    }
+    .fraud-step .icon { font-size: 16px; flex-shrink: 0; }
+    .fraud-step.highlight { border-color: rgba(201,168,76,0.3); background: var(--gold-glow); }
+
+    /* CTA */
+    .cta-section {
+      text-align: center; padding: 80px 1.5rem;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 4vw, 44px); font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .cta-section p { color: var(--muted); margin-bottom: 32px; }
+
+    /* FOOTER */
+    footer {
+      padding: 24px 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted);
+    }
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px; color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .fraud-section { grid-template-columns: 1fr; gap: 24px; }
+      .stats-bar { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 <span>Scenttory</span></div>
+  <div class="nav-links">
+    <a href="#fitur">Fitur</a>
+    <a href="#peran">Peran</a>
+    <a href="#keamanan">Keamanan</a>
+  </div>
+  <a href="https://scenttory-app.vercel.app/login" class="nav-cta">Masuk ke Toko</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Sistem kasir khusus parfum</p>
+  <h1>Kelola toko parfum<br>dengan <em>lebih tenang</em></h1>
+  <p class="hero-sub">
+    Dari transaksi kasir harian sampai audit stok bulanan — semua terhubung,
+    semua tercatat, semua bisa dipertanggungjawabkan.
+  </p>
+  <div class="hero-actions">
+    <a href="https://scenttory-app.vercel.app/login" class="btn-primary">Coba Sekarang</a>
+    <a href="#fitur" class="btn-ghost">Lihat Fitur</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">Multi</div>
+      <div class="stat-label">Cabang toko</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3 Peran</div>
+      <div class="stat-label">Kasir · Owner · Auditor</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Real-time</div>
+      <div class="stat-label">Laporan & stok</div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur">
+  <div class="container">
+    <p class="section-label">Fitur</p>
+    <h2 class="section-title">Semua yang dibutuhkan<br>toko parfum modern</h2>
+    <p class="section-sub">Dirancang khusus untuk bisnis parfum eceran — bukan adaptasi dari POS generik.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧾</div>
+        <h3>Kasir cepat</h3>
+        <p>Cari produk, tambah ke keranjang, selesaikan transaksi dalam hitungan detik. Mendukung harga per-ml dan per-botol.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Manajemen stok</h3>
+        <p>Pantau stok semua produk. Peringatan otomatis saat stok menipis sebelum kehabisan di tengah pelayanan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Laporan penjualan</h3>
+        <p>Lihat omzet, laba bersih, dan produk terlaris dalam rentang waktu yang bisa disesuaikan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏪</div>
+        <h3>Multi-toko</h3>
+        <p>Kelola beberapa cabang dari satu akun. Bandingkan performa antar toko langsung dari dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏸️</div>
+        <h3>Hold transaksi</h3>
+        <p>Tahan pesanan yang belum selesai, layani pelanggan lain, lanjutkan transaksi kapan saja.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Opname & audit</h3>
+        <p>Cocokkan stok fisik dengan sistem secara berkala. Selisih langsung terdeteksi dan tercatat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERAN -->
+<section id="peran" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <p class="section-label">Peran & Akses</p>
+    <h2 class="section-title">Setiap orang hanya<br>lihat yang perlu dilihat</h2>
+    <p class="section-sub">Tiga level akses yang dirancang sesuai tugas nyata di lapangan.</p>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="role-badge">Kasir</span>
+        <h3>Sales Counter</h3>
+        <ul>
+          <li>Proses transaksi penjualan</li>
+          <li>Cari & filter produk</li>
+          <li>Hold & lanjutkan pesanan</li>
+          <li>Lihat riwayat transaksi sendiri</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="role-badge">Owner</span>
+        <h3>Pemilik Toko</h3>
+        <ul>
+          <li>Kelola produk & harga</li>
+          <li>Pantau stok semua cabang</li>
+          <li>Lihat laporan lengkap</li>
+          <li>Atur akun pengguna</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="role-badge">Auditor</span>
+        <h3>Pengawas Keuangan</h3>
+        <ul>
+          <li>Akses laporan semua toko</li>
+          <li>Jalankan opname stok</li>
+          <li>Lihat selisih & surplus</li>
+          <li>Tidak bisa ubah transaksi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEAMANAN / FRAUD -->
+<section id="keamanan">
+  <div class="container">
+    <p class="section-label">Kejujuran & Kontrol</p>
+    <h2 class="section-title">Sistem yang mendorong<br>kejujuran kasir</h2>
+
+    <div class="fraud-section">
+      <div>
+        <p class="fraud-label">Masalah umum di toko parfum</p>
+        <h3>Barang terjual,<br>transaksi tidak masuk</h3>
+        <p>
+          Jika produk "kosong" di sistem diblokir total, kasir bisa menjual
+          stok fisik yang masih ada tanpa memasukkan ke transaksi.
+          Scenttory menangani ini secara berbeda.
+        </p>
+        <p style="margin-top: 12px;">
+          Semua penjualan tetap wajib lewat sistem — termasuk produk yang
+          stoknya belum diperbarui. Selisih akan muncul saat opname,
+          bukan menghilang tanpa jejak.
+        </p>
+      </div>
+      <div class="fraud-diagram">
+        <div class="fraud-step">
+          <span class="icon">🛒</span>
+          <span>Kasir memproses transaksi seperti biasa</span>
+        </div>
+        <div class="fraud-step">
+          <span class="icon">📝</span>
+          <span>Semua transaksi tercatat dengan ID & nama kasir</span>
+        </div>
+        <div class="fraud-step highlight">
+          <span class="icon">🔍</span>
+          <span>Opname mendeteksi selisih stok fisik vs sistem</span>
+        </div>
+        <div class="fraud-step highlight">
+          <span class="icon">✅</span>
+          <span>Auditor bisa lacak transaksi per kasir per periode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Siap kelola toko<br>dengan lebih tenang?</h2>
+  <p>Tidak perlu instalasi. Buka browser, langsung pakai.</p>
+  <a href="https://scenttory-app.vercel.app/login" class="btn-primary" style="font-size:15px; padding: 14px 36px;">Masuk ke Toko →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🌿 Scenttory</span>
+  <span>Sistem kasir khusus parfum eceran</span>
+</footer>
+
+</body>
+</html>
